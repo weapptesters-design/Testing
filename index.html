@@ -2,6 +2,126 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <!-- Analytics: Google Analytics 4 + Microsoft Clarity, with consent for EEA/UK/Switzerland -->
+    <script>
+      (function () {
+        var GA_ID = "G-23M99MEEG4";
+        var CLARITY_ID = "zkvlg39y94";
+        // EU 27 + Iceland, Liechtenstein, Norway + UK + Switzerland
+        var NEEDS_CONSENT = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function script(src) {
+          var el = document.createElement("script");
+          el.async = true;
+          el.src = src;
+          document.head.appendChild(el);
+        }
+
+        var started = false, queue = [];
+        function send(name, data) {
+          gtag("event", name, data);
+          window.clarity("event", name);
+          if (data.plan) window.clarity("set", "plan", data.plan);
+        }
+        // Events wait in a queue until tracking is allowed
+        window.track = function (name, data) {
+          data = data || {};
+          if (started) send(name, data);
+          else if (queue.length < 50) queue.push([name, data]);
+        };
+
+        function start(consented) {
+          if (started) return;
+          started = true;
+          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+          if (consented) {
+            // Analytics only: this banner does not ask for advertising consent
+            gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+            window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+          }
+          gtag("js", new Date());
+          gtag("config", GA_ID);
+          script("https://www.googletagmanager.com/gtag/js?id=" + GA_ID);
+          script("https://www.clarity.ms/tag/" + CLARITY_ID);
+          queue.splice(0).forEach(function (q) { send(q[0], q[1]); });
+        }
+
+        function ready(fn) {
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+          else fn();
+        }
+
+        function banner() {
+          if (document.getElementById("consent-banner")) return;
+          var box = document.createElement("div");
+          box.id = "consent-banner";
+          box.setAttribute("role", "dialog");
+          box.setAttribute("aria-label", "Cookie consent");
+          box.setAttribute("data-nosnippet", "");
+          box.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:auto;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:14px;padding:16px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+          var btn = "flex:1;padding:10px;border-radius:10px;font-weight:700;border:1px solid #94a3b8;background:#fff;color:#0f172a;cursor:pointer";
+          box.innerHTML =
+            '<p style="margin:0 0 12px">We use analytics cookies (Google Analytics and Microsoft Clarity) to understand how this site is used. <a href="https://weapptesters.com/privacy-policy.html" style="text-decoration:underline">Privacy Policy</a></p>' +
+            '<div style="display:flex;gap:10px"><button type="button" data-c="no" style="' + btn + '">Reject</button><button type="button" data-c="yes" style="' + btn + '">Accept</button></div>';
+          box.addEventListener("click", function (e) {
+            var choice = e.target.getAttribute("data-c");
+            if (!choice) return;
+            var wasOn = started;
+            save("consent", choice);
+            box.remove();
+            if (choice === "yes") start(true);
+            else if (wasOn) {
+              gtag("consent", "update", { analytics_storage: "denied" });
+              window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+              location.reload();
+            }
+          });
+          document.body.appendChild(box);
+        }
+
+        function settingsLink() {
+          var footer = document.querySelector("footer");
+          if (!footer) return;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "Cookie settings";
+          b.style.cssText = "display:block;margin:12px auto;font-size:12px;text-decoration:underline;cursor:pointer";
+          b.addEventListener("click", banner);
+          footer.appendChild(b);
+        }
+
+        function apply(country) {
+          if (country && NEEDS_CONSENT.indexOf(country) === -1) return start(false);
+          // Consent region, or country unknown: load nothing until the visitor accepts
+          ready(function () {
+            settingsLink();
+            var choice = read("consent");
+            if (choice === "yes") start(true);
+            else if (choice !== "no") banner();
+          });
+        }
+
+        var cached = null;
+        try { cached = sessionStorage.getItem("country"); } catch (e) {}
+        if (cached) apply(cached);
+        else {
+          var ctrl = window.AbortController ? new AbortController() : null;
+          if (ctrl) setTimeout(function () { ctrl.abort(); }, 3000);
+          fetch("https://api.country.is/", ctrl ? { signal: ctrl.signal } : {})
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              try { if (d.country) sessionStorage.setItem("country", d.country); } catch (e) {}
+              return d.country;
+            })
+            .catch(function () { return null; })
+            .then(apply);
+        }
+      })();
+    </script>
     <script>
       try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
     </script>
@@ -119,7 +239,7 @@
               "name": "Is my app source code safe?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "100% Safe. Testers only download the build via the Google Play Store (Closed Track). They never see your source code."
+                "text": "Ofcourse Safe. Testers only download the build via the Google Play Store (Closed Track). They never see your source code."
                 }
               }
             ]
@@ -854,7 +974,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
       >
         <!-- Content Set 1 -->
         <div class="flex gap-8 lg:gap-12 px-6 items-center">
-          <!-- Feature 1: 100% Success -->
+          <!-- Feature 1: High Success -->
           <div
             class="flex items-center gap-4 px-6 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-lime-500/50 hover:bg-lime-500/10 transition-all duration-300 group cursor-default backdrop-blur-md"
           >
@@ -1443,7 +1563,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                100% Physical Devices
+                All Physical Devices
               </div>
               <div class="text-center text-slate-400">Mixed / Unverified</div>
               <div class="text-center text-red-400 font-medium">
@@ -1503,7 +1623,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                100% Policy Compliant
+                We Follow Policy
               </div>
               <div class="text-center text-orange-400 font-medium">
                 Risk of Spam Flags
@@ -2573,7 +2693,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
             <div
               class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4"
             >
-              100% Safe. Testers only download the build via the Google Play
+             Ofcourse Safe. Testers only download the build via the Google Play
               Store (Closed Track). They never see your source code.
             </div>
           </details>
@@ -2628,16 +2748,16 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                Oct 12, 2024
+                Nov 29, 2026
               </div>
               <h3
                 class="text-xl font-bold text-white mb-3 group-hover:text-lime-400 transition-colors"
               >
-                How to Pass Google Play's 20-Tester Rule Fast
+                How to Pass Google Play's 12-Tester Rule Fast
               </h3>
               <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                Discover the exact strategies developers are using to bypass the
-                14-day closed testing hurdle without getting banned.
+                Discover the exact strategies developers are using to pass the
+                14-day closed testing hurdle.
               </p>
               <div
                 class="flex items-center gap-2 text-lime-400 text-sm font-bold group-hover:translate-x-1 transition-transform"
@@ -2690,7 +2810,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                Oct 05, 2024
+                Nov 29, 2026
               </div>
               <h3
                 class="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors"
@@ -2752,7 +2872,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                Sep 28, 2024
+                Nov 29, 2026
               </div>
               <h3
                 class="text-xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors"
@@ -3346,5 +3466,81 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
       </span>
     </a>
 
-</body>
+    <!-- Analytics events -->
+    <script>
+      (function () {
+        function where(el) {
+          var s = el.closest("section[id], footer, nav, #mobile-menu");
+          return s ? s.id || s.tagName.toLowerCase() : "other";
+        }
+        var LINKS = [
+          ["wa.me/", "whatsapp_click"], ["t.me/", "telegram_click"], ["youtube.com/", "youtube_click"],
+          ["instagram.com/", "instagram_click"], ["linkedin.com/", "linkedin_click"], ["mailto:", "email_click"],
+          ["tel:", "phone_click"], ["client_tracking", "portal_click"], ["refund-policy", "refund_policy_click"],
+          ["how-it-works", "how_it_works_click"], ["pricing", "pricing_click"], ["/blog", "blog_click"],
+          ["success", "success_stories_click"], ["#", "anchor_click"]
+        ];
+        document.addEventListener("click", function (e) {
+          var t = e.target;
+          if (!t.closest) return;
+          var a = t.closest("a[href]");
+          if (a) {
+            var url = a.href;
+            var hit = LINKS.filter(function (l) { return url.indexOf(l[0]) > -1; })[0];
+            var data = { link_url: url.split("?")[0], location: where(a) };
+            if (hit && hit[1] === "whatsapp_click") {
+              var text = "";
+              try { text = decodeURIComponent((url.split("text=")[1] || "").replace(/\+/g, " ")); } catch (err) {}
+              data.plan = /premium/i.test(text) ? "premium" : /standard/i.test(text) ? "standard" : "general";
+            }
+            track(hit ? hit[1] : "link_click", data);
+            return;
+          }
+          if (t.closest("#theme-toggle")) track("theme_toggle", { theme: document.documentElement.classList.contains("dark") ? "light" : "dark" });
+          else if (t.closest("#menu-btn")) track("menu_open");
+          else if (t.closest("[data-slide]")) track("screenshot_slider");
+          else if (t.closest("summary")) {
+            var d = t.closest("details");
+            if (d && !d.open) track("faq_open", { question: t.closest("summary").textContent.trim().slice(0, 90), location: where(d) });
+          } else if (t.closest("#proof-deck img")) track("screenshot_click", { image: t.getAttribute("src") });
+        }, true);
+
+        document.addEventListener("change", function (e) {
+          if (e.target.id === "startDate" && e.target.value) track("calculator_used");
+        });
+
+        // Which sections people actually reach
+        if ("IntersectionObserver" in window) {
+          var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              // visible: a good part of the section, or most of the screen for tall sections
+              if (!en.isIntersecting || (en.intersectionRatio < 0.4 && en.intersectionRect.height < innerHeight * 0.5)) return;
+              seen.unobserve(en.target);
+              track("section_view", { section: en.target.id });
+            });
+          }, { threshold: [0, 0.1, 0.2, 0.3, 0.4] });
+          document.querySelectorAll("section[id]").forEach(function (s) { seen.observe(s); });
+        }
+
+        // Scroll depth
+        var marks = [25, 50, 75, 100];
+        window.addEventListener("scroll", function () {
+          var pct = ((scrollY + innerHeight) / document.documentElement.scrollHeight) * 100;
+          while (marks.length && pct >= marks[0] - 1) track("scroll_depth", { percent: marks.shift() });
+        }, { passive: true });
+
+        // Time with the page actually visible
+        var seconds = 0;
+        setInterval(function () {
+          if (document.visibilityState !== "visible") return;
+          seconds += 1;
+          if ([10, 30, 60, 120, 300].indexOf(seconds) > -1) track("time_on_page", { seconds: seconds });
+        }, 1000);
+
+        window.addEventListener("error", function (e) {
+          if (e.message) track("js_error", { message: String(e.message).slice(0, 90) });
+        });
+      })();
+    </script>
+  </body>
 </html>
