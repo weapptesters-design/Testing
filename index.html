@@ -260,10 +260,11 @@
     <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   
     <!-- Favicon and App Icons -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <style id="theme">html:not(.dark){color-scheme:light}html.dark{color-scheme:dark}html:not(.dark) body{background:#fff;color:#334155}html:not(.dark) .grid-pattern,html:not(.dark) .particle,html:not(.dark) [class*="blur-["]{display:none}html:not(.dark) [class~="bg-[#020617]"],html:not(.dark) [class~="bg-[#0a0f1c]"],html:not(.dark) [class~="bg-[#050506]"]{background-color:#fff}html:not(.dark) [class~="bg-[#0b1121]"],html:not(.dark) [class~="bg-[#0b1121]/50"],html:not(.dark) [class~="bg-[#0a0f1c]"],html:not(.dark) section#features,html:not(.dark) section#proof{background-color:#f8fafc}html:not(.dark) [class~="bg-[#0f172a]"],html:not(.dark) [class~="bg-[#0f172a]/80"],html:not(.dark) [class~="bg-[#0f172a]/95"],html:not(.dark) [class~="bg-[#1e293b]"],html:not(.dark) [class~="bg-slate-900"],html:not(.dark) [class~="bg-slate-900/60"],html:not(.dark) [class~="bg-white/5"],html:not(.dark) .glass-card{background-color:#fff;background-image:none}html:not(.dark) [class~="bg-slate-800"],html:not(.dark) [class~="bg-slate-800/50"],html:not(.dark) [class~="bg-slate-700"],html:not(.dark) [class~="bg-slate-700/50"],html:not(.dark) [class~="bg-black/60"],html:not(.dark) [class*="open:bg-"][open]{background-color:#f1f5f9}html:not(.dark) #mobile-backdrop{background-color:rgb(15 23 42/.4)}html:not(.dark) #navbar[class*="bg-[#020617]/90"]{background-color:rgb(255 255 255/.94)}html:not(.dark) [class~="border-white/5"],html:not(.dark) [class~="border-white/10"],html:not(.dark) [class~="border-white/15"],html:not(.dark) [class~="border-white/20"],html:not(.dark) [class~="border-slate-600"],html:not(.dark) [class~="border-slate-700"],html:not(.dark) [class~="border-slate-800"],html:not(.dark) .glass-card{border-color:#e2e8f0}html:not(.dark) [class~="border-[#020617]"]{border-color:#fff}html:not(.dark) [class*="shadow"]:not([class*="bg-[#25D366]"]):not([class*="drop-shadow"]),html:not(.dark) .glass-card{box-shadow:0 1px 2px rgb(15 23 42/.05),0 8px 24px -12px rgb(15 23 42/.12)}html:not(.dark) [class*="drop-shadow"]{filter:none;box-shadow:none}html:not(.dark) [class~="text-white"]:not([class*="bg-[#25D366]"]):not([class*="bg-[#0077b5]"]):not([class*="from-[#f58529]"]):not([class*="/90"]){color:#0f172a}html:not(.dark) [class*="bg-[#25D366]"],html:not(.dark) [class*="bg-[#25D366]"] *,html:not(.dark) [class*="/90"][class~="text-white"],html:not(.dark) [class*="from-green-400"][class~="text-white"]{color:#fff}html:not(.dark) [class~="text-slate-200"],html:not(.dark) [class~="text-slate-300"],html:not(.dark) [class~="text-slate-400"]{color:#475569}html:not(.dark) [class~="text-slate-500"],html:not(.dark) [class~="text-slate-600"]{color:#64748b}html:not(.dark) [class~="text-lime-400"],html:not(.dark) [class~="text-lime-500"],html:not(.dark) [class~="text-lime-200"],html:not(.dark) [class~="text-green-400"]{color:#3f6f0f}html:not(.dark) [class~="hover:text-white"]:hover{color:#0f172a}html:not(.dark) [class~="hover:bg-white/5"]:hover,html:not(.dark) [class~="hover:bg-white/10"]:hover{background-color:#f1f5f9}html:not(.dark) .text-gradient-animate{background:none;color:#3f6f0f;animation:none}html:not(.dark) .btn-shimmer{background:#a3e635;animation:none}html:not(.dark) [class*="from-[#020617]"]{--tw-gradient-from:#f8fafc}html:not(.dark) [class*="animate-marquee"] [class*="bg-gradient-to-br"]{background-image:none;background-color:#f0fdf4;border-color:#dcfce7;box-shadow:none}html:not(.dark) [class*="animate-marquee"] svg{color:#3f6f0f}
 #theme-toggle{margin-left:auto;margin-right:.75rem;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;flex-shrink:0;border-radius:.75rem;border:1px solid #e2e8f0;background:#fff;color:#0f172a;cursor:pointer}
@@ -287,7 +288,24 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
 #payments li>span:first-child{width:2rem;height:2rem;flex-shrink:0;border-radius:.5rem}
 #payments li svg{width:1.125rem;height:1.125rem}
 #payments li>span:last-child{font-size:.8125rem;line-height:1.2}
-}</style>
+}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.inr-price{font-size:2.25rem;line-height:1.2;font-weight:800;padding:.1rem .7rem;border-radius:.75rem;border:2px solid #fb923c;background:rgb(251 146 60/.15);color:#fdba74;white-space:nowrap}
+html:not(.dark) .inr-price{background:#fff7ed;color:#c2410c}
+.sr-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media (min-width:768px){.trk-tabs{grid-template-columns:1fr}}
+.trk-tab{text-align:left;padding:.75rem;border-radius:.5rem;border:1px solid rgb(148 163 184/.3);font-size:.875rem;font-weight:600}
+.trk-tab[aria-selected="true"]{background:#a3e635;border-color:#a3e635;color:#000!important}
+.trk-list{display:grid;gap:.5rem;max-height:320px;overflow-y:auto}
+.trk-row{display:flex;align-items:center;gap:.75rem;padding:.75rem}
+.trk-row>span:first-child{width:5rem;flex-shrink:0}
+.trk-badge{margin-left:auto;padding:.1rem .5rem;border-radius:.25rem;font-weight:700}
+.trk-cta{display:inline-block;padding:.8rem 1.25rem;border-radius:.75rem;background:#a3e635;color:#000;font-weight:700}
+html.dark #features .trk-tab{color:#f1f5f9!important}
+html.dark #features .trk-tab[aria-selected="true"]{color:#000!important}
+html.dark #features .trk-label,html.dark #features .trk-note{color:#e2e8f0!important}
+</style>
   </head>
 
   <body class="antialiased selection:bg-lime-500/30">
@@ -1706,47 +1724,10 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Card 1 -->
-          <div
-            class="group relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-lime-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-100 shadow-2xl"
-          >
-            <div class="relative w-16 h-16 mb-6">
-              <div
-                class="absolute inset-0 bg-lime-500/20 rounded-xl blur-lg group-hover:bg-lime-500/30 transition-all duration-500"
-              ></div>
-              <div
-                class="relative w-full h-full bg-[#1e293b] rounded-xl border border-white/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300"
-              >
-                <svg
-                  class="w-8 h-8 text-lime-400"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="4 17 10 11 4 5"></polyline>
-                  <line x1="12" y1="19" x2="20" y2="19"></line>
-                </svg>
-              </div>
-            </div>
-            <h3
-              class="text-xl font-bold text-white mb-3 group-hover:text-lime-400 transition-colors"
-            >
-              Console Logs
-            </h3>
-            <p
-              class="text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4"
-            >
-              Authentic usage logs. Testers navigate screens, trigger events,
-              and interact naturally.
-            </p>
-          </div>
+        <div class="grid md:grid-cols-3 gap-6">
           <!-- Card 2 -->
-          <div
-            class="group relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-blue-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-200 shadow-2xl"
+          <a href="https://weapptesters.com/device-diversity"
+            class="group block relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-blue-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-200 shadow-2xl"
           >
             <div class="relative w-16 h-16 mb-6">
               <div
@@ -1780,10 +1761,11 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               Tested on a mix of manufacturers (Samsung, Pixel, Xiaomi, Moto)
               and Android versions (11-14).
             </p>
-          </div>
+            <span class="block mt-6 text-sm font-bold text-blue-400">Learn more →</span>
+          </a>
           <!-- Card 3 -->
-          <div
-            class="group relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-purple-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-300 shadow-2xl"
+          <a href="https://weapptesters.com/feedback-loop"
+            class="group block relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-purple-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-300 shadow-2xl"
           >
             <div class="relative w-16 h-16 mb-6">
               <div
@@ -1818,16 +1800,13 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               Testers leave private feedback via the Play Store, signaling real
               user engagement.
             </p>
-          </div>
+            <span class="block mt-6 text-sm font-bold text-purple-400">Learn more →</span>
+          </a>
           <!-- Card 4: Tracking System -->
-          <div
-            class="group relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-orange-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-400 shadow-2xl"
+          <a href="https://weapptesters.com/client_tracking"
+            class="group block relative bg-[#0f172a]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-orange-500/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden reveal delay-400 shadow-2xl"
           >
-            <div
-              class="absolute top-4 right-4 text-[10px] font-mono text-slate-600 group-hover:text-orange-500 transition-colors"
-            >
-              [SYS_04]
-            </div>
+            
             <div class="relative w-16 h-16 mb-6">
               <div
                 class="absolute inset-0 bg-orange-500/20 rounded-xl blur-lg group-hover:bg-orange-500/30 transition-all duration-500"
@@ -1862,7 +1841,8 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               to monitor your 12 testers in real-time. Full transparency for
               your Play Console closed testing.
             </p>
-          </div>
+            <span class="block mt-6 text-sm font-bold text-orange-400">Learn more →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1911,7 +1891,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
           class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide mask-fade-sides"
         >
           <!-- Screen 1 -->
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300"
           >
             <div
@@ -1938,9 +1918,9 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
           <!-- Screen 2 -->
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-75"
           >
             <div
@@ -1967,9 +1947,9 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
           <!-- Screen 3 -->
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-150"
           >
             <div
@@ -1996,9 +1976,9 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
           <!-- Screen 4 -->
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-200"
           >
             <div
@@ -2027,8 +2007,8 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
-          <div
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-200"
           >
             <div
@@ -2055,9 +2035,9 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
 
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-200"
           >
             <div
@@ -2083,9 +2063,9 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
 
-          <div
+          <a href="https://play.google.com/store/apps/details?id=com.figtranslator.french.english" target="_blank" rel="noopener noreferrer" title="View on Google Play"
             class="flex-shrink-0 snap-center w-[280px] bg-[#0f172a] rounded-[2rem] border-4 border-slate-800 p-2 shadow-2xl relative group hover:-translate-y-2 transition-transform duration-300 delay-200"
           >
             <div
@@ -2112,7 +2092,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 </div>
               </div>
             </div>
-          </div>
+          </a>
         </div>
         <div class="mt-16 text-center reveal delay-300">
           <a
@@ -2248,69 +2228,15 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
           class="glass-card rounded-2xl border border-white/10 overflow-hidden reveal"
         >
           <div class="grid md:grid-cols-12 min-h-[500px]">
-            <!-- Sidebar -->
-            <div
-              class="md:col-span-3 bg-[#020617] border-r border-white/5 p-6 hidden md:block"
-            >
-              <div
-                class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6"
-              >
-                Tracking Portal
+            <div class="md:col-span-3 bg-[#020617] border-r border-white/5 p-6">
+              <div class="flex justify-between items-center mb-6">
+                <span class="trk-label text-xs font-bold text-slate-500 uppercase tracking-widest">Tracking Portal</span>
               </div>
-              <div class="space-y-1">
-                <div
-                  class="flex items-center gap-3 p-3 bg-lime-400/10 text-lime-400 rounded-lg border border-lime-400/20"
-                >
-                  <span>●</span> Live Status
-                </div>
-                <div class="p-3 text-slate-400">Tester Activity</div>
-                <div class="p-3 text-slate-400">Days & Activity</div>
-                <div class="p-3 text-slate-400">Screenshots</div>
-              </div>
-              <div
-                class="mt-8 p-4 bg-[#0f172a] rounded-xl border border-white/5"
-              >
-                <div class="text-2xl font-bold text-white mb-1">12/12</div>
-                <div class="text-xs text-slate-500">Testers Active Now</div>
-                <div
-                  class="w-full h-1 bg-slate-700 rounded-full mt-2 overflow-hidden"
-                >
-                  <div class="w-full h-full bg-lime-400 animate-pulse"></div>
-                </div>
-              </div>
+              <div class="trk-tabs" role="tablist" aria-label="Tracking views"><button type="button" role="tab" class="trk-tab text-slate-400" id="tab-live" aria-controls="panel-live" aria-selected="true" data-tab="live">Live Status</button><button type="button" role="tab" class="trk-tab text-slate-400" id="tab-activity" aria-controls="panel-activity" aria-selected="false" data-tab="activity">Tester Activity</button><button type="button" role="tab" class="trk-tab text-slate-400" id="tab-days" aria-controls="panel-days" aria-selected="false" data-tab="days">Days &amp; Activity</button><button type="button" role="tab" class="trk-tab text-slate-400" id="tab-shots" aria-controls="panel-shots" aria-selected="false" data-tab="shots">Screenshots</button></div>
+              <p class="trk-note text-xs text-slate-500 mt-6">DEMO PREVIEW</p>
             </div>
-
-            <!-- Main Panel -->
             <div class="md:col-span-9 p-6 md:p-8 bg-[#0b1121]">
-              <div class="flex justify-between items-center mb-8">
-                <div>
-                  <h3 class="text-xl font-bold text-white">
-                    Project: FinanceTracker v1.2
-                  </h3>
-                  <p class="text-sm text-slate-500">
-                    Tracking System ID: #TRK-8921 •
-                    <span class="text-lime-400">Connected</span>
-                  </p>
-                </div>
-                <div
-                  class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10"
-                >
-                  <span
-                    class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
-                  ></span>
-                  <span class="text-xs text-slate-300 font-mono"
-                    >DEMO PREVIEW</span
-                  >
-                </div>
-              </div>
-
-              <!-- Dynamic Log Feed -->
-              <div
-                id="log-feed"
-                class="space-y-3 font-mono text-xs md:text-sm h-[300px] overflow-hidden relative"
-              >
-                <!-- JS will populate this -->
-              </div>
+              <div role="tabpanel" id="panel-live" aria-labelledby="tab-live"><h3 class="text-xl font-bold text-white mb-2">Live Status</h3><p class="text-sm text-slate-400 mb-6">Enter your Order ID in the Client Portal to see your testing progress. Demo Order IDs: <strong class="text-white">01FA</strong> or <strong class="text-white">02FA</strong>.</p><a href="https://weapptesters-design.github.io/Client_Portal/" target="_blank" rel="noopener noreferrer" class="trk-cta">Check Live Status →</a></div><div role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden><h3 class="text-xl font-bold text-white mb-2">Tester Activity</h3><p class="text-sm text-slate-400 mb-6">Sample view. Please verify these logins on your own app server.</p><ul class="trk-list font-mono text-xs"><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 1</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 2</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 3</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 4</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 5</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 6</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 7</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 8</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 9</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 10</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 11</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Tester 12</span><span class="text-slate-300">Login Done</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li></ul></div><div role="tabpanel" id="panel-days" aria-labelledby="tab-days" hidden><h3 class="text-xl font-bold text-white mb-2">Days &amp; Activity</h3><p class="text-sm text-slate-400 mb-6">Closed testing dashboard in your Play Console account (demo image).</p><img src="https://weapptesters.com/3.png" alt="Play Console closed testing dashboard (demo)" loading="lazy" class="w-full h-auto rounded-lg border border-white/5" /></div><div role="tabpanel" id="panel-shots" aria-labelledby="tab-shots" hidden><h3 class="text-xl font-bold text-white mb-2">Screenshots</h3><p class="text-sm text-slate-400 mb-6">Sample view of the 14-day screenshot log.</p><ul class="trk-list font-mono text-xs"><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 1</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 2</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 3</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 4</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 5</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 6</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 7</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 8</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 9</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 10</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 11</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 12</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 13</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li><li class="trk-row bg-[#0f172a] border border-white/5 border-l-2 border-l-lime-500 rounded-lg"><span class="text-blue-400">Day 14</span><span class="text-slate-300">Screenshots Shared (all testers)</span><span class="text-green-400 bg-green-400/10 trk-badge">✓</span></li></ul></div>
             </div>
           </div>
         </div>
@@ -2420,19 +2346,12 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               For the "I just want production access approval" dev.
             </p>
             <div class="flex flex-col mb-8">
-              <div class="flex items-baseline gap-1">
-                <span class="text-4xl font-bold text-white">$25</span
-                ><span class="text-slate-500 text-lg"> / ₹1,399</span>
-              </div>
+              <div class="price-row"><span class="text-4xl font-bold text-white">$25</span><span class="text-slate-500 text-lg">/</span><span class="inr-price">₹1,286</span></div>
               <div class="text-slate-500 text-sm font-medium mt-1">Per App</div>
             </div>
             <ul class="space-y-4 mb-8 text-sm text-slate-300">
               <li class="flex gap-3">
                 <span class="text-lime-500">✓</span> 12 Testers (14 Days)
-              </li>
-              <li class="flex gap-3">
-                <span class="text-lime-500">✓</span> Production Access Approval
-            
               </li>
               <li class="flex gap-3">
                 <span class="text-lime-500">✓</span> Basic Feedback
@@ -2442,6 +2361,12 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               </li>
               <li class="flex gap-3">
                 <span class="text-lime-500">✓</span> Production Form Answers
+              </li>
+              <li class="flex gap-3">
+                <span class="text-lime-500">✓</span> Production Access Approval
+              </li>
+              <li class="flex gap-3 text-slate-500">
+                <span aria-hidden="true">❌</span> <s><span class="sr-note">Not included: </span>Screenshot Proof Reports</s>
               </li>
             </ul>
             <a
@@ -2470,10 +2395,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
                 Proof, screenshots & speed.
               </p>
               <div class="flex flex-col mb-8">
-                <div class="flex items-baseline gap-1">
-                  <span class="text-4xl font-bold text-white">$50</span
-                  ><span class="text-slate-500 text-lg"> / ₹1,999</span>
-                </div>
+                <div class="price-row"><span class="text-4xl font-bold text-white">$31</span><span class="text-slate-500 text-lg">/</span><span class="inr-price">₹1,574</span></div>
                 <div class="text-lime-400 text-sm font-medium mt-1">
                   Per App
                 </div>
@@ -3326,53 +3248,17 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
         }
       }
 
-      // Live Dashboard Simulation
-      const logFeed = document.getElementById("log-feed");
-            const devices = [
-        "Day 1", "Day 2", "Day 3", "Day 4", "Day 5", 
-        "Day 6", "Day 7", "Day 8", "Day 9", "Day 10", 
-        "Day 11", "Day 12", "Day 13", "Day 14"
-      ];
-      const events = [
-      "App Opened",
-      "Screenshot Uploaded",
-      "Feedback Submitted",
-      "Session > 5 mins",
-      "Update Installed",
-      ];
-
-      function addLog() {
-        if (!logFeed) return;
-        const device = devices[Math.floor(Math.random() * devices.length)];
-        const event = events[Math.floor(Math.random() * events.length)];
-        const time = new Date().toLocaleTimeString();
-
-        const logItem = document.createElement("div");
-        logItem.className =
-        "flex items-center justify-between p-3 bg-[#0f172a] border border-white/5 rounded-lg border-l-2 border-l-lime-500 animate-[fadeIn_0.5s_ease-out]";
-        logItem.innerHTML = `
-                <div class="flex items-center gap-2 md:gap-4 overflow-hidden">
-                    <span class="text-slate-500 text-[10px]">${time}</span>
-                    <span class="text-blue-400 w-24 truncate">${device}</span>
-                    <span class="text-slate-300 truncate">${event}</span>
-                </div>
-                <span class="text-green-400 bg-green-400/10 px-2 py-1 rounded text-[10px] uppercase font-bold hidden sm:block">Success</span>
-            `;
-
-        logFeed.prepend(logItem);
-        if (logFeed.children.length > 6) {
-          logFeed.lastElementChild.remove();
-        }
-      }
-
-      // Initial logs; keep updating only while the panel is on screen
-      for (let i = 0; i < 5; i++) addLog();
-      let logTimer;
-      if (logFeed)
-        new IntersectionObserver(([e]) => {
-          clearInterval(logTimer);
-          if (e.isIntersecting) logTimer = setInterval(addLog, 2500);
-        }).observe(logFeed);
+      // Tracking preview tabs
+      const trkTabs = document.querySelectorAll(".trk-tab");
+      trkTabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          trkTabs.forEach((t) => {
+            t.setAttribute("aria-selected", String(t === tab));
+            document.getElementById("panel-" + t.dataset.tab).hidden = t !== tab;
+          });
+          if (window.track) track("tracking_tab", { tab: tab.dataset.tab });
+        }),
+      );
 
       // Screenshot arrows
       const deck = document.getElementById("proof-deck");
@@ -3476,7 +3362,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
         var LINKS = [
           ["wa.me/", "whatsapp_click"], ["t.me/", "telegram_click"], ["youtube.com/", "youtube_click"],
           ["instagram.com/", "instagram_click"], ["linkedin.com/", "linkedin_click"], ["mailto:", "email_click"],
-          ["tel:", "phone_click"], ["client_tracking", "portal_click"], ["refund-policy", "refund_policy_click"],
+          ["tel:", "phone_click"], ["play.google.com/", "proof_app_click"], ["Client_Portal", "portal_click"], ["client_tracking", "portal_click"], ["refund-policy", "refund_policy_click"],
           ["how-it-works", "how_it_works_click"], ["pricing", "pricing_click"], ["/blog", "blog_click"],
           ["success", "success_stories_click"], ["#", "anchor_click"]
         ];
@@ -3494,6 +3380,8 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
               data.plan = /premium/i.test(text) ? "premium" : /standard/i.test(text) ? "standard" : "general";
             }
             track(hit ? hit[1] : "link_click", data);
+            var shot = a.closest("#proof-deck") && a.querySelector("img");
+            if (shot) track("screenshot_click", { image: shot.getAttribute("src") });
             return;
           }
           if (t.closest("#theme-toggle")) track("theme_toggle", { theme: document.documentElement.classList.contains("dark") ? "light" : "dark" });
@@ -3502,7 +3390,7 @@ h1 .text-gradient-animate,#pricing h2 span{display:block;white-space:nowrap;font
           else if (t.closest("summary")) {
             var d = t.closest("details");
             if (d && !d.open) track("faq_open", { question: t.closest("summary").textContent.trim().slice(0, 90), location: where(d) });
-          } else if (t.closest("#proof-deck img")) track("screenshot_click", { image: t.getAttribute("src") });
+          }
         }, true);
 
         document.addEventListener("change", function (e) {
